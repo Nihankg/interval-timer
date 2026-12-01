@@ -91,7 +91,7 @@
 <body>
 <main class="app">
   <div class="top">
-    <span id="roundLabel">Tur 1 / 23</span>
+    <span id="roundLabel">Tur 1 / 26</span>
     <span id="statusLabel">Hazır</span>
   </div>
 
@@ -111,7 +111,7 @@
   <details class="settings">
     <summary>Ayarlar</summary>
     <div class="grid">
-      <label>Tur<input id="roundsInput" type="number" min="1" max="999" value="23"></label>
+      <label>Tur<input id="roundsInput" type="number" min="1" max="999" value="26"></label>
       <label>Çalışma (sn)<input id="workInput" type="number" min="1" max="3600" value="36"></label>
       <label>Mola (sn)<input id="restInput" type="number" min="1" max="3600" value="5"></label>
     </div>
@@ -135,12 +135,12 @@
   const workInput=$("workInput"), restInput=$("restInput"), soundToggle=$("soundToggle");
   const vibrateToggle=$("vibrateToggle");
 
-  let totalRounds=23, workSeconds=36, restSeconds=5;
+  let totalRounds=26, workSeconds=36, restSeconds=5;
   let currentRound=1, phase="work", remaining=36, running=false, intervalId=null;
   let endAt=null, audioCtx=null, lastDisplayedSecond=36;
 
   function readSettings(){
-    totalRounds=Math.max(1,parseInt(roundsInput.value||"23",10));
+    totalRounds=Math.max(1,parseInt(roundsInput.value||"26",10));
     workSeconds=Math.max(1,parseInt(workInput.value||"36",10));
     restSeconds=Math.max(1,parseInt(restInput.value||"5",10));
   }
@@ -174,7 +174,7 @@
     roundLabel.textContent=`Tur ${Math.min(currentRound,totalRounds)} / ${totalRounds}`;
     if(phase==="work"){
       phaseEl.textContent="WORK"; phaseEl.className="phase work"; barEl.style.background="var(--work)";
-      subEl.textContent=remaining<=6&&running?"Son saniyeler!":"Çalışma";
+      subEl.textContent=remaining<=5&&running?"Son saniyeler!":"Çalışma";
     } else if(phase==="rest"){
       phaseEl.textContent="REST"; phaseEl.className="phase rest"; barEl.style.background="var(--rest)";
       subEl.textContent="Mola";
@@ -200,7 +200,7 @@
   }
   function processSecondSounds(prev,now){
     for(let s=prev-1;s>=now;s--){
-      if(phase==="work"&&s<=6&&s>=1)warningSound();
+      if(phase==="work"&&s<=5&&s>=1)warningSound();
       if(phase==="rest"&&s<restSeconds&&s>=1)restTickSound();
     }
   }
